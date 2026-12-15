@@ -16,6 +16,8 @@
 6. 每個檔案開頭寫註解，說明作者、用途、用在哪個頁面：
 
     # 作者：學號 姓名 / 用途：使用者登入 / 使用頁面：login.html
+7. 金鑰、密碼、API 金鑰一律寫在 .env，不可寫進程式或貼到群組。
+
 
 ## 第一次下載後的環境設定
 
@@ -24,11 +26,29 @@
     py -m venv venv
     venv\Scripts\activate
     pip install -r requirements.txt
+
+確認最前面出現 (venv) 後，產生自己的金鑰：
+
+    python -c "import secrets; print(secrets.token_urlsafe(50))"
+
+輸入 notepad .env 建立新檔，寫入一行（換成剛剛印出的亂碼，等號兩邊不留空格）：
+
+    SECRET_KEY=把你的亂碼貼在這裡
+
+最後建立資料庫：
+
     python manage.py migrate
 
-之後每次開新的 CMD 要跑專案，只需輸入第二行啟動虛擬環境，
-再輸入 python manage.py runserver 啟動網站。
-若有人更新了 requirements.txt，拉取後請再執行一次第三行。
+## 日常啟動
+
+每次開新的 CMD：
+
+    venv\Scripts\activate
+    python manage.py runserver
+
+瀏覽器開啟 127.0.0.1:8000 即可看到網站，按 Ctrl + C 停止。
+若有人更新了 requirements.txt，拉取後請再執行一次 pip install -r requirements.txt。
+
 
 ## 分工
 
